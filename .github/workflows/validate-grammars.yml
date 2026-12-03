@@ -1,0 +1,25 @@
+name: Validate grammars
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned converter
+        run: cargo install ts-bnf-tool --version 0.6.0-beta.3 --locked
+      - name: Regenerate grammars
+        run: ./scripts/generate-grammars.sh
+      - name: Verify generated output is current
+        run: git diff --exit-code -- generated
+      - name: Check generated JavaScript syntax
+        run: |
+          for grammar in generated/*/grammar.js; do
+            node --check "$grammar"
+          done

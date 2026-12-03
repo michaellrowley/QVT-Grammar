@@ -1,5 +1,7 @@
 # QVT-Grammar
 
+[![Grammar validation](https://github.com/michaellrowley/QVT-Grammar/actions/workflows/validate-grammars.yml/badge.svg)](https://github.com/michaellrowley/QVT-Grammar/actions/workflows/validate-grammars.yml)
+
 A small baseline of the OMG QVT 1.3 grammars with a script that converts them
 to Tree-sitter `grammar.js` files using
 [`ts-bnf-tool`](https://ambs.github.io/tree-sitter-bnf-tools/).
@@ -47,3 +49,6 @@ Then regenerate the Tree-sitter grammar files:
 
 Output is written to `generated/<dialect>/grammar.js`. No Node dependencies
 or generated parser sources are required.
+
+CI regenerates the grammars, verifies the checked-in output is current, and
+syntax-checks the generated JavaScript on pushes and pull requests.
